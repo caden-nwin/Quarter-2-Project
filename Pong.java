@@ -25,12 +25,6 @@ public class Pong { // testing github
 
       }
 
-      
-
-
-      
-      
-
 
       // Example: Draw a score table. 
 
@@ -95,12 +89,6 @@ public class Pong { // testing github
         }
 
         }
-
-
-        
-
-        
-
         
     }
 
