@@ -154,7 +154,8 @@ public class Screen extends JPanel implements KeyListener {
             p.moveUp(1);
         } else if (sPressed) {
             p.moveDown(1);
-        } else if (upPressed) {
+        }
+        if (upPressed) {
             p.moveUp(2);
         } else if (downPressed) {
             p.moveDown(2);
