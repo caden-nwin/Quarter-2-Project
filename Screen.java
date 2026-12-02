@@ -10,15 +10,13 @@ import java.awt.event.KeyEvent;
 
 public class Screen extends JPanel implements KeyListener {
 
-
-
-
 	// instance variables
 
     private boolean wPressed = false;
     private boolean sPressed = false;
     private boolean upPressed = false;
     private boolean downPressed = false;
+    public int level = 0;
         
 
 
@@ -56,6 +54,8 @@ public class Screen extends JPanel implements KeyListener {
 	    super.paintComponent(g);
         p.drawBackground(g);
         // Call the draw methods
+
+
 
         p.drawPaddle(g);
         p.drawBall(g);
@@ -146,6 +146,8 @@ public class Screen extends JPanel implements KeyListener {
 
             sPressed = false;
 		}
+
+        
 
     }
 
