@@ -163,13 +163,6 @@ public class Pong { // testing github
 
 
 
-      /* Generate 3 new random numbers for num1, num2 and num3.  Calculate the winnings.  Updates the balance and 
-         winnings. */
-
-
-
-
-      // Return true if balance > 0. Return false otherwise.
-     
+ 
 
 }
