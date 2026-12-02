@@ -82,18 +82,45 @@ public class Pong { // testing github
 
         if (realCX >= 0 && realCX <= 800) {
 
-            if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
+            if (realCX <= 75 && realCY > realPY-50 && realCY < realPY+50) {
             xMovement = 4;
 
             bounces += 1;
 
-        } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
+        } else if (realCX >= 725 && realCY > realPY2-50 && realCY < realPY2+50) {
             xMovement = -4;
 
             bounces+=1;
         }
-        
 
+        if (realCX <= 75 && realCX >= 50) {
+
+            if (realCY <= realPY && realCY+25 >= realPY) {
+
+            yMovement = -4;
+
+            } else if (realCY+25 >= realPY+100 && realCY <= realPY+100) {
+
+            yMovement = 4;
+
+            }
+        }
+
+
+        if (realCX >= 725 && realCX <= 765) {
+
+
+            if (realCY <= realPY2 && realCY+25 >= realPY2) {
+
+            yMovement = -4;
+
+            } else if (realCY+25 >= realPY2+100 && realCY <= realPY2+100) {
+
+            yMovement = 4;
+            
+            }
+
+}
         }
         
     }
@@ -124,6 +151,12 @@ public class Pong { // testing github
         }
 		
 	}
+
+    public int getBounces() {
+
+        return bounces;
+
+    }
 
 
 

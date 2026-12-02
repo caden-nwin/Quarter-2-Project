@@ -147,7 +147,7 @@ public class Screen extends JPanel implements KeyListener {
             sPressed = false;
 		}
 
-        
+
 
     }
 
@@ -163,7 +163,11 @@ public class Screen extends JPanel implements KeyListener {
             p.moveDown(2);
         }
 
+    
+
     }
+
+    
 	
 }
 
