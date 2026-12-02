@@ -13,6 +13,7 @@ public class Pong { // testing github
     boolean play = true;
     int xMovement = -4;
     int yMovement = -4;
+    public int bounces = 0;
 
 
 
@@ -49,7 +50,7 @@ public class Pong { // testing github
 
     public void drawBall(Graphics g) {
         g.setColor(Color.WHITE);
-        g.fillOval(400+ballX,300+ballY,50,50);
+        g.fillRect(400+ballX,300+ballY,25,25);
 
         realCX = 400+ballX;
         realCY = 300+ballY;
@@ -81,11 +82,15 @@ public class Pong { // testing github
 
         if (realCX >= 0 && realCX <= 800) {
 
-            if (realCX <= 75 && realCY > realPY-50 && realCY < realPY+50) {
+            if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
             xMovement = 4;
 
-        } else if (realCX >= 700 && realCY > realPY2-50 && realCY < realPY2+50) {
+            bounces += 1;
+
+        } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
             xMovement = -4;
+
+            bounces+=1;
         }
 
         }
