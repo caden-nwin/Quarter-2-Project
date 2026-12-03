@@ -82,12 +82,12 @@ public class Pong { // testing github
 
         if (realCX >= 0 && realCX <= 800) {
 
-            if (realCX <= 75 && realCY > realPY-50 && realCY < realPY+50) {
+            if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
             xMovement = 4;
 
             bounces += 1;
 
-        } else if (realCX >= 725 && realCY > realPY2-50 && realCY < realPY2+50) {
+        } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
             xMovement = -4;
 
             bounces+=1;
@@ -117,7 +117,7 @@ public class Pong { // testing github
             } else if (realCY+25 >= realPY2+100 && realCY <= realPY2+100) {
 
             yMovement = 4;
-            
+
             }
 
 }
