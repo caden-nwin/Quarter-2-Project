@@ -88,7 +88,7 @@ public class Pong { // testing github
             bounces += 1;
 
         } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
-            xMovement = -4;
+            xMovement = -4; //testing -u
 
             bounces+=1;
         }
