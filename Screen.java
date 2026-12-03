@@ -2,6 +2,7 @@ import javax.swing.JPanel;
 import java.awt.Dimension;
 import java.awt.Graphics;
 import java.awt.Color;
+import java.awt.Font;
 
 
 import java.awt.event.KeyListener;
@@ -17,11 +18,13 @@ public class Screen extends JPanel implements KeyListener {
     private boolean upPressed = false;
     private boolean downPressed = false;
     public int level = 0;
+    
         
 
 
 	// Initialization Constructor
     Pong p = new Pong();
+    private int bounceCount = p.getBounces();
 
 
 	public Screen() {
@@ -55,16 +58,28 @@ public class Screen extends JPanel implements KeyListener {
         p.drawBackground(g);
         // Call the draw methods
 
+    if (level == 0) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.drawString("Press SPACE to Start", 250, 300);
+        g.drawString("W/S Keys", 75, 300);
+        g.drawString("UP/DOWN Keys", 550, 300);
 
-
+    }   else if (level >= 1) {
         p.drawPaddle(g);
         p.drawBall(g);
+
+    } 
+        
        
 
 
 	}
 
+
+
     public void animate() {
+        
         while (true) {
             try {
                 Thread.sleep(10);
@@ -72,12 +87,15 @@ public class Screen extends JPanel implements KeyListener {
                 Thread.currentThread().interrupt();
             }
             
+            if (level >= 1) {
             p.ballMovement();
 
             paddleMovement();
             
             repaint();
+            }
         }
+        
    }
 
 
@@ -147,6 +165,10 @@ public class Screen extends JPanel implements KeyListener {
             sPressed = false;
 		}
 
+        if (e.getKeyCode() == 32) {
+            level = 1;
+        }
+
 
 
     }
@@ -166,6 +188,8 @@ public class Screen extends JPanel implements KeyListener {
     
 
     }
+
+
 
     
 	

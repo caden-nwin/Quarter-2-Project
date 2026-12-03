@@ -10,7 +10,7 @@ public class Pong { // testing github
     Font fontPayout;
     Color blue, yellow;
     int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
-    boolean play = true;
+
     int xMovement = -4;
     int yMovement = -4;
     public int bounces = 0;
@@ -30,6 +30,8 @@ public class Pong { // testing github
       // Example: Draw a score table. 
 
       public void drawScore() {
+
+
 
       }
       
