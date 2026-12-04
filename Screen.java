@@ -17,9 +17,8 @@ public class Screen extends JPanel implements KeyListener {
     private boolean sPressed = false;
     private boolean upPressed = false;
     private boolean downPressed = false;
-    
+    public int level = 0;
 	// Initialization Constructor
-
     Pong p = new Pong();
     private int bounceCount = p.getBounces();
 
@@ -58,13 +57,13 @@ public class Screen extends JPanel implements KeyListener {
 
 
 
-
+=======
     }   else if (level >= 1) {
         p.drawPaddle(g);
         p.drawBall(g);
     }          
     
-
+>>>>>>> 3115c39c7b6f9f41f50562694f850b5fbaa9bddb
 	}
 
 
@@ -164,7 +163,21 @@ public class Screen extends JPanel implements KeyListener {
 
     }
 
+    public void paddleMovement() {
+        if (wPressed) {
+            p.moveUp(1);
+        } else if (sPressed) {
+            p.moveDown(1);
+        }
+        if (upPressed) {
+            p.moveUp(2);
+        } else if (downPressed) {
+            p.moveDown(2);
+        }
 
+    
+
+    }
 
 
 
