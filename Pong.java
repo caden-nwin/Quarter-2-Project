@@ -7,12 +7,13 @@ public class Pong { // testing github
 
 
        // Instance Variables
-    int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
+    private int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
 
-    int xMovement = -4;
-    int yMovement = -4;
-    public int bounces = 0;
+    private int xMovement = -4;
+    pritvate int yMovement = -4;
+    private int bounces = 0;
     int ballVelocity = 6;
+    private int level = 0;
 
 
 
@@ -85,11 +86,8 @@ public class Pong { // testing github
 
             bounces += 1;
 
-
-=======
         } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
             xMovement = -ballVelocity; //testing -u
->>>>>>> 3115c39c7b6f9f41f50562694f850b5fbaa9bddb
 
                 bounces+=1;
             }
