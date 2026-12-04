@@ -7,8 +7,6 @@ public class Pong { // testing github
 
 
        // Instance Variables
-    Font fontPayout;
-    Color blue, yellow;
     int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
 
     int xMovement = -4;
@@ -20,9 +18,6 @@ public class Pong { // testing github
       // Constructor
       public Pong() {
         //Example: Initialize/instantiate instance variables
-        fontPayout = new Font("Arial", Font.BOLD, 20); //20 is font size. 
-        blue = new Color(0, 0, 255);
-        yellow = new Color(255, 255, 0); //testing
 
       }
 
