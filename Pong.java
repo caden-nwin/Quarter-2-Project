@@ -84,10 +84,11 @@ public class Pong { // testing github
 
             bounces += 1;
 
-        } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
-            xMovement = -4; //testing -u
+            } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
+                xMovement = -4; //testing -u
 
-            bounces+=1;
+                bounces+=1;
+            }
         }
 
         if (realCX <= 75 && realCX >= 50) {
@@ -117,11 +118,25 @@ public class Pong { // testing github
 
             }
 
-}
         }
         
     }
 
+    public void paddleMovement() {
+        if (wPressed) {
+            p.moveUp(1);
+        } else if (sPressed) {
+            p.moveDown(1);
+        }
+        if (upPressed) {
+            p.moveUp(2);
+        } else if (downPressed) {
+            p.moveDown(2);
+        }
+
+    
+
+    }
 
     public void moveUp(int i) {
         if (i == 1) {
@@ -155,6 +170,18 @@ public class Pong { // testing github
 
     }
 
+    if (level == 0) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.drawString("Press SPACE to Start", 250, 300);
+        g.drawString("W/S Keys", 75, 300);
+        g.drawString("UP/DOWN Keys", 550, 300);
+
+    }   else if (level >= 1) {
+        p.drawPaddle(g);
+        p.drawBall(g);
+
+    } 
 
 
 

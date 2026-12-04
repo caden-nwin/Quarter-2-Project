@@ -58,18 +58,7 @@ public class Screen extends JPanel implements KeyListener {
         p.drawBackground(g);
         // Call the draw methods
 
-    if (level == 0) {
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("Arial", Font.BOLD, 24));
-        g.drawString("Press SPACE to Start", 250, 300);
-        g.drawString("W/S Keys", 75, 300);
-        g.drawString("UP/DOWN Keys", 550, 300);
 
-    }   else if (level >= 1) {
-        p.drawPaddle(g);
-        p.drawBall(g);
-
-    } 
         
        
 
@@ -173,21 +162,7 @@ public class Screen extends JPanel implements KeyListener {
 
     }
 
-    public void paddleMovement() {
-        if (wPressed) {
-            p.moveUp(1);
-        } else if (sPressed) {
-            p.moveDown(1);
-        }
-        if (upPressed) {
-            p.moveUp(2);
-        } else if (downPressed) {
-            p.moveDown(2);
-        }
 
-    
-
-    }
 
 
 
