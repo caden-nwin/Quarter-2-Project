@@ -13,6 +13,7 @@ public class Pong { // testing github
 
     int xMovement = -4;
     int yMovement = -4;
+    Obstacle obstacle = new Obstacle();
     public int bounces = 0;
 
 
@@ -25,6 +26,7 @@ public class Pong { // testing github
         yellow = new Color(255, 255, 0); //testing
 
       }
+      
 
 
       // Example: Draw a score table. 

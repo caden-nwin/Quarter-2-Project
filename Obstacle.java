@@ -1,6 +1,17 @@
 public class Obstacle {
-    private Obstacle[] obstacleObj;
-    obstacleObj = new Obstacle[4];
+    public Obstacle() {
 
-    obstacleObj[0] = new
+        Obstacle[] obs = new Obstacle[5];
+        
+        for (int i = 0; i <=obs.length; i++) {
+            obs[i] = new Obstacle(350, 50+50*i);
+        }
+
+
+        
+
+
+    }
+
+
 }
