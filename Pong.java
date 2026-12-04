@@ -12,6 +12,7 @@ public class Pong { // testing github
     int xMovement = -4;
     int yMovement = -4;
     public int bounces = 0;
+    int ballVelocity = 6;
 
 
 
@@ -69,23 +70,23 @@ public class Pong { // testing github
 
         if (ballY <= -300) {
 
-        yMovement = 4;
+        yMovement = ballVelocity;
 
-        } else if (ballY >= 250) {
+        } else if (ballY >= 275) {
 
-        yMovement = -4;
+        yMovement = -ballVelocity;
 
         }
 
         if (realCX >= 0 && realCX <= 800) {
 
             if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
-            xMovement = 4;
+            xMovement = ballVelocity;
 
             bounces += 1;
 
         } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
-            xMovement = -4; //testing -u
+            xMovement = -ballVelocity; //testing -u
 
             bounces+=1;
         }
@@ -94,11 +95,11 @@ public class Pong { // testing github
 
             if (realCY <= realPY && realCY+25 >= realPY) {
 
-            yMovement = -4;
+            yMovement = -ballVelocity;
 
             } else if (realCY+25 >= realPY+100 && realCY <= realPY+100) {
 
-            yMovement = 4;
+            yMovement = ballVelocity;
 
             }
         }
