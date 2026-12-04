@@ -57,14 +57,6 @@ public class Screen extends JPanel implements KeyListener {
 
 
 
-=======
-    }   else if (level >= 1) {
-        p.drawPaddle(g);
-        p.drawBall(g);
-    }          
-    
->>>>>>> 3115c39c7b6f9f41f50562694f850b5fbaa9bddb
-	}
 
 
 
