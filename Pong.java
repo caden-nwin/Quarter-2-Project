@@ -13,7 +13,7 @@ public class Pong { // testing github
 
     int xMovement = -4;
     int yMovement = -4;
-    Obstacle obstacle = new Obstacle();
+    Obstacle obstacle = new Obstacle(1);
     public int bounces = 0;
 
 

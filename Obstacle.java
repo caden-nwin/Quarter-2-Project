@@ -1,17 +1,20 @@
 public class Obstacle {
-    public Obstacle() {
 
-        Obstacle[] obs = new Obstacle[5];
-        
-        for (int i = 0; i <=obs.length; i++) {
-            //obs[i] = new Obstacle(350, 50+50*i);
-        }
+    int x;
 
+    Obstacle[] obs = new Obstacle[5];
 
-        
-
-
+    public Obstacle(int x) {
+        this.x = x;
     }
 
+    public Obstacle Obstacles(int x) {
+
+        for (int i = 0; i < obs.length; i++) {
+            obs[i] = new Obstacle(50 + 50 * i);
+        }
+
+        return obs[x];
+    }
 
 }
