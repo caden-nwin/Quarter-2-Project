@@ -13,12 +13,6 @@ public class Screen extends JPanel implements KeyListener {
 
 	// instance variables
 
-    private boolean wPressed = false;
-    private boolean sPressed = false;
-    private boolean upPressed = false;
-    private boolean downPressed = false;
-    public int level = 0;
-    
         
 
 
@@ -68,6 +62,8 @@ public class Screen extends JPanel implements KeyListener {
 
 
     public void animate() {
+
+        
         
         while (true) {
             try {
@@ -77,12 +73,11 @@ public class Screen extends JPanel implements KeyListener {
             }
             
 
-            p.ballMovement();
-
-            //paddleMovement();
-            
-            repaint();
-
+            if (p.getPlay()) {
+                p.ballMovement();
+                p.paddleMovement();
+                repaint();
+            }
         }
         
    }
@@ -131,22 +126,28 @@ public class Screen extends JPanel implements KeyListener {
             p.player2Up(false);
 		}
 
-        if (e.getKeyCode() == 87){   // up arrow
-            p.player2Down(false);
+        if (e.getKeyCode() == 87){   // w key
+            p.player1Up(false);
 		}
 
 
 		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
-            p.player1Up(false);
+            p.player2Down(false);
 		}
 
-        if (e.getKeyCode() == 83){   // down arrow
+        if (e.getKeyCode() == 83){   // s key
             p.player1Down(false);
 		}
 
-        if (e.getKeyCode() == 32) {
-            p.levelIncrease();
+        if (e.getKeyCode() == 57) {    // 9 key
+            p.levelIncrease(true);
+        }
+
+        if (e.getKeyCode() == 32) {    // space key
+            p.levelIncrease(false);
+            repaint();
+
         }
 
 

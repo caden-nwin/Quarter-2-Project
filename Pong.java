@@ -23,6 +23,7 @@ public class Pong { // testing github
 
 
 
+
       // Constructor
       public Pong() {
         //Example: Initialize/instantiate instance variables
@@ -46,6 +47,9 @@ public class Pong { // testing github
 
 
     } 
+
+
+    
       }
       
 
@@ -57,6 +61,25 @@ public class Pong { // testing github
 
 
       }
+
+      public void paddleMovement() {
+
+    if (wPressed) {
+        moveUp(1);
+    }
+
+    if (sPressed) {
+        moveDown(1);
+    }
+
+    if (upPressed) {
+        moveUp(2);
+    }
+
+    if (downPressed) {
+        moveDown(2);
+    }
+}
       
 
       /* Draw the machine (this can be just a box or you can import an image) with the 3 numbers, current balance, 
@@ -69,6 +92,14 @@ public class Pong { // testing github
         realPY = 50+y;
         realPY2 = 50+y2;
         
+    }
+
+    public boolean getPlay() {
+        if (level > 0) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
    
@@ -184,27 +215,30 @@ public class Pong { // testing github
     }
 
     public void player1Up(boolean pressed) {
-        if (pressed) {
-            moveUp(1);
-        } 
+    wPressed = pressed;
     }
 
     public void player1Down(boolean pressed) {
-        if (pressed) {
-            moveDown(1);
-        } 
+    sPressed = pressed;
     }
 
     public void player2Up(boolean pressed) {
-
+    upPressed = pressed;
     }
 
     public void player2Down(boolean pressed) {
-
+    downPressed = pressed;
     }
 
-    public void levelIncrease() {
-        level ++;
+    public void levelIncrease(boolean ninePressed) {
+        if (ninePressed) {
+            level++;
+        } else {
+            if (level == 0) {
+                level++;
+            }
+        }
+        
     }
 
      
