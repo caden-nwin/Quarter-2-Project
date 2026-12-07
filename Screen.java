@@ -131,7 +131,7 @@ public class Screen extends JPanel implements KeyListener {
             p.player2Up(false);
 		}
 
-        if (e.getKeyCode() == 87){   // up arrow
+        if (e.getKeyCode() == 87){   // w key
             p.player2Down(false);
 		}
 
@@ -141,12 +141,16 @@ public class Screen extends JPanel implements KeyListener {
             p.player1Up(false);
 		}
 
-        if (e.getKeyCode() == 83){   // down arrow
+        if (e.getKeyCode() == 83){   // s key
             p.player1Down(false);
 		}
 
-        if (e.getKeyCode() == 32) {
-            p.levelIncrease();
+        if (e.getKeyCode() == 57) {    // 9 key
+            p.levelIncrease(true);
+        }
+
+        if (e.getKeyCode() == 32) {    // space key
+            p.levelIncrease(false);
         }
 
 

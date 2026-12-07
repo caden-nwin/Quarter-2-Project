@@ -203,8 +203,15 @@ public class Pong { // testing github
 
     }
 
-    public void levelIncrease() {
-        level ++;
+    public void levelIncrease(boolean ninePressed) {
+        if (ninePressed) {
+            level++;
+        } else {
+            if (level == 0) {
+                level++;
+            }
+        }
+        
     }
 
      
