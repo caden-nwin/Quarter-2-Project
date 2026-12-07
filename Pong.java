@@ -14,7 +14,12 @@ public class Pong { // testing github
     int xMovement = -4;
     int yMovement = -4;
     Obstacle obstacle = new Obstacle();
-    public int bounces = 0;
+    int bounces = 0;
+    private int level = 0;
+    private boolean wPressed = false;
+    private boolean sPressed = false;
+    private boolean upPressed = false;
+    private boolean downPressed = false;
 
 
 
@@ -25,6 +30,22 @@ public class Pong { // testing github
         blue = new Color(0, 0, 255);
         yellow = new Color(255, 255, 0); //testing
 
+      }
+
+      public void drawGame(Graphics g) {
+        if (level == 0) {
+        g.setColor(Color.WHITE);
+        g.setFont(new Font("Arial", Font.BOLD, 24));
+        g.drawString("Press SPACE to Start", 250, 300);
+        g.drawString("W/S Keys", 75, 300);
+        g.drawString("UP/DOWN Keys", 550, 300);
+
+    }   else if (level >= 1) {
+        drawPaddle(g);
+        drawBall(g);
+
+
+    } 
       }
       
 
@@ -162,16 +183,30 @@ public class Pong { // testing github
 
     }
 
+    public void player1Up(boolean pressed) {
+        if (pressed) {
+            moveUp(1);
+        } 
+    }
 
+    public void player1Down(boolean pressed) {
+        if (pressed) {
+            moveDown(1);
+        } 
+    }
 
+    public void player2Up(boolean pressed) {
 
-      /* Generate 3 new random numbers for num1, num2 and num3.  Calculate the winnings.  Updates the balance and 
-         winnings. */
+    }
 
+    public void player2Down(boolean pressed) {
 
+    }
 
+    public void levelIncrease() {
+        level ++;
+    }
 
-      // Return true if balance > 0. Return false otherwise.
      
 
 }

@@ -58,18 +58,7 @@ public class Screen extends JPanel implements KeyListener {
         p.drawBackground(g);
         // Call the draw methods
 
-    if (level == 0) {
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("Arial", Font.BOLD, 24));
-        g.drawString("Press SPACE to Start", 250, 300);
-        g.drawString("W/S Keys", 75, 300);
-        g.drawString("UP/DOWN Keys", 550, 300);
-
-    }   else if (level >= 1) {
-        p.drawPaddle(g);
-        p.drawBall(g);
-
-    } 
+        p.drawGame(g);
         
        
 
@@ -87,13 +76,13 @@ public class Screen extends JPanel implements KeyListener {
                 Thread.currentThread().interrupt();
             }
             
-            if (level >= 1) {
+
             p.ballMovement();
 
-            paddleMovement();
+            //paddleMovement();
             
             repaint();
-            }
+
         }
         
    }
@@ -107,26 +96,21 @@ public class Screen extends JPanel implements KeyListener {
 
 		//interpret key clicks
 		if (e.getKeyCode() == 38){   // up arrow
-
-            upPressed = true;
-
+            p.player2Up(true);
 		}
 
-        if (e.getKeyCode() == 87){   // up arrow
-
-            wPressed = true;
+        if (e.getKeyCode() == 87){   // W pressed
+            p.player1Up(true);
 		}
 
 
 		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
-
-            downPressed = true;
+            p.player2Down(true);
 		}
 
         if (e.getKeyCode() == 83){   // down arrow
-
-            sPressed = true;
+            p.player1Down(true);
 		}
 
 
@@ -144,48 +128,28 @@ public class Screen extends JPanel implements KeyListener {
 
 
         if (e.getKeyCode() == 38){   // up arrow
-
-            upPressed = false;
+            p.player2Up(false);
 		}
 
         if (e.getKeyCode() == 87){   // up arrow
-
-            wPressed = false;
+            p.player2Down(false);
 		}
 
 
 		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
-
-            downPressed = false;
+            p.player1Up(false);
 		}
 
         if (e.getKeyCode() == 83){   // down arrow
-
-            sPressed = false;
+            p.player1Down(false);
 		}
 
         if (e.getKeyCode() == 32) {
-            level = 1;
+            p.levelIncrease();
         }
 
 
-
-    }
-
-    public void paddleMovement() {
-        if (wPressed) {
-            p.moveUp(1);
-        } else if (sPressed) {
-            p.moveDown(1);
-        }
-        if (upPressed) {
-            p.moveUp(2);
-        } else if (downPressed) {
-            p.moveDown(2);
-        }
-
-    
 
     }
 
