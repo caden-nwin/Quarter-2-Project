@@ -33,7 +33,7 @@ public class Pong { // testing github
 
       }
 
-      public void drawGame(Graphics g) {
+    public void drawGame(Graphics g) {
         if (level == 0) {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 24));
@@ -41,6 +41,7 @@ public class Pong { // testing github
         g.drawString("W/S Keys", 75, 300);
         g.drawString("UP/DOWN Keys", 550, 300);
 
+<<<<<<< HEAD
     }   else if (level >= 1) {
         drawPaddle(g);
         drawBall(g);
@@ -50,6 +51,16 @@ public class Pong { // testing github
 
 
     
+=======
+        } else{
+            drawPaddle(g);
+            drawBall(g);
+        }
+        
+        if (level == 2) {
+            // CADEN ADD THE OBSTACLE ARRAY THINGY
+        }
+>>>>>>> ab6a06d167f59b4513d15439c2e86902d1a60075
       }
       
 
