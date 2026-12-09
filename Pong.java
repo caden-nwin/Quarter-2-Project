@@ -9,7 +9,7 @@ public class Pong { // testing github
        // Instance Variables
 
 
-    private int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
+    private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
     private int ballSpeedMultiplier = 1;
     Obstacle objects = new Obstacle(5);
 
@@ -108,8 +108,8 @@ public class Pong { // testing github
         g.setColor(Color.WHITE);
         g.fillRect(400+ballX,300+ballY,25,25);
 
-        realCX = 400+ballX;
-        realCY = 300+ballY;
+        realBallX = 400+ballX;
+        realBallY = 300+ballY;
         
     }
 
@@ -136,26 +136,26 @@ public class Pong { // testing github
 
         }
 
-        if (realCX >= 0 && realCX <= 800) {
+        if (realBallX >= 0 && realBallX <= 800) {
 
-            if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
+            if (realBallX <= 75 && realBallY > realPY-60 && realBallY < realPY+60) {
             xMovement = 4 * ballSpeedMultiplier;
 
             bounces += 1;
 
-        } else if (realCX >= 725 && realCY > realPY2-60 && realCY < realPY2+60) {
+        } else if (realBallX >= 725 && realBallY > realPY2-60 && realBallY < realPY2+60) {
             xMovement = -4; //testing -u
 
             bounces+=1;
         }
 
-        if (realCX <= 75 && realCX >= 50) {
+        if (realBallX <= 75 && realBallX >= 50) {
 
-            if (realCY <= realPY && realCY+25 >= realPY) {
+            if (realBallY <= realPY && realBallY+25 >= realPY) {
 
             yMovement = -4 * ballSpeedMultiplier;
 
-            } else if (realCY+25 >= realPY+100 && realCY <= realPY+100) {
+            } else if (realBallY+25 >= realPY+100 && realBallY <= realPY+100) {
 
             yMovement = 4 * ballSpeedMultiplier;
 
@@ -163,14 +163,14 @@ public class Pong { // testing github
         }
 
 
-        if (realCX >= 725 && realCX <= 765) {
+        if (realBallX >= 725 && realBallX <= 765) {
 
 
-            if (realCY <= realPY2 && realCY+25 >= realPY2) {
+            if (realBallY <= realPY2 && realBallY+25 >= realPY2) {
 
             yMovement = -4;
 
-            } else if (realCY+25 >= realPY2+100 && realCY <= realPY2+100) {
+            } else if (realBallY+25 >= realPY2+100 && realBallY <= realPY2+100) {
 
             yMovement = 4;
 
