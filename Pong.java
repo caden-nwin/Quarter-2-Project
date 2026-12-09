@@ -26,6 +26,7 @@ public class Pong { // testing github
       // Constructor
       
       public void drawGame(Graphics g) {
+        // Start screen
         if (level == 0) {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 24));
@@ -33,12 +34,14 @@ public class Pong { // testing github
         g.drawString("W/S Keys", 75, 300);
         g.drawString("UP/DOWN Keys", 550, 300);
 
-    }   else if (level >= 1) {
-        drawPaddle(g);
-        drawBall(g);
-
-
-    } 
+        } 
+        // Levels other than the start screen need paddle and ball
+        else if (level >= 1) {
+            drawPaddle(g);
+            drawBall(g);
+        } 
+        // Levels 2 and beyond need obstacles
+        else if (level >= 2)
 
 
     

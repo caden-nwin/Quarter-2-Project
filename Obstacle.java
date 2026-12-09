@@ -8,7 +8,7 @@ public class Obstacle {
         this.x = x;
     }
 
-    public Obstacle Obstacles() {
+    public void Obstacles() {
 
         for (int i = 0; i < obs.length; i++) {
             obs[i] = new Obstacle(50 + 50 * i);
