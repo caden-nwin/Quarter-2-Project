@@ -88,13 +88,22 @@ public class Screen extends JPanel implements KeyListener {
 		}
 
 
-		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
             p.player2Down(true);
 		}
         if (e.getKeyCode() == 83){   // down arrow
             p.player1Down(true);
 		}	
+
+        if (e.getKeyCode() == 57) {    // 9 key
+            p.levelIncrease(true);
+        }
+
+        if (e.getKeyCode() == 32) {    // space key
+            p.levelIncrease(false);
+            repaint();
+        }
+        
 	}
 
     // Required KeyListener interface methods
@@ -121,15 +130,6 @@ public class Screen extends JPanel implements KeyListener {
             p.player1Down(false);
 		}
 
-        if (e.getKeyCode() == 57) {    // 9 key
-            p.levelIncrease(true);
-        }
-
-        if (e.getKeyCode() == 32) {    // space key
-            p.levelIncrease(false);
-            repaint();
-
-        }
 
 
 
