@@ -39,16 +39,21 @@ public class Pong { // testing github
 
         } 
         // Levels other than the start screen need paddle and ball
-        else if (level >= 1) {
+        else {
             drawPaddle(g);
             drawBall(g);
         } 
         // Levels 2 and beyond need obstacles
-        else if (level >= 2) {
+        if (level >= 2) {
+
 
             objects.createObstacles(g);
 
-            
+
+        }
+        // Level 3 also has faster ball speed
+        if (level == 3) {
+
         }
 
 
