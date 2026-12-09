@@ -9,7 +9,7 @@ public class Pong { // testing github
        // Instance Variables
 
 
-    int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
+    private int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
 
     int xMovement = -4;
     int yMovement = -4;
@@ -223,10 +223,8 @@ public class Pong { // testing github
             if (level == 0) {
                 level++;
             }
-        }
-        
+        }   
     }
-
      
 
 }

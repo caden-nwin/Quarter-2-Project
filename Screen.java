@@ -18,6 +18,7 @@ public class Screen extends JPanel implements KeyListener {
 
 	// Initialization Constructor
     Pong p = new Pong();
+    
     private int bounceCount = p.getBounces();
 
 
