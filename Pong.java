@@ -10,6 +10,7 @@ public class Pong { // testing github
 
 
     private int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
+    Obstacle objects = new Obstacle(5);
 
     int xMovement = -4;
     int yMovement = -4;
@@ -19,6 +20,8 @@ public class Pong { // testing github
     private boolean sPressed = false;
     private boolean upPressed = false;
     private boolean downPressed = false;
+
+    
 
 
 
@@ -42,6 +45,8 @@ public class Pong { // testing github
         } 
         // Levels 2 and beyond need obstacles
         else if (level >= 2) {
+
+            objects.createObstacles(g);
 
             
         }
