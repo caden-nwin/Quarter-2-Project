@@ -41,7 +41,10 @@ public class Pong { // testing github
             drawBall(g);
         } 
         // Levels 2 and beyond need obstacles
-        else if (level >= 2)
+        else if (level >= 2) {
+
+            
+        }
 
 
     
