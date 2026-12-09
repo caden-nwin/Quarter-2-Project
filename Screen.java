@@ -18,7 +18,6 @@ public class Screen extends JPanel implements KeyListener {
 
 	// Initialization Constructor
     Pong p = new Pong();
-    
     private int bounceCount = p.getBounces();
 
 
@@ -33,8 +32,6 @@ public class Screen extends JPanel implements KeyListener {
 	    
             // instantiate/initialize objects
             
-
-
 	}
 
     
@@ -68,16 +65,16 @@ public class Screen extends JPanel implements KeyListener {
         
         while (true) {
             try {
-                Thread.sleep(10);
+                Thread.sleep(10); //timer for animation
             } catch (InterruptedException ex) {
                 Thread.currentThread().interrupt();
             }
             
 
-            if (p.getPlay()) {
+            if (p.getPlay()) { //if spacebar is clicked then play will start
                 p.ballMovement();
                 p.paddleMovement();
-                repaint();
+                repaint(); //updates shapes
             }
         }
         
@@ -89,32 +86,21 @@ public class Screen extends JPanel implements KeyListener {
 
         public void keyPressed(KeyEvent e){
 
-
-		//interpret key clicks
+		//interpret when key is pressed
 		if (e.getKeyCode() == 38){   // up arrow
             p.player2Up(true);
 		}
-
         if (e.getKeyCode() == 87){   // W pressed
             p.player1Up(true);
 		}
-
-
 		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
             p.player2Down(true);
 		}
-
         if (e.getKeyCode() == 83){   // down arrow
             p.player1Down(true);
-		}
-
-
-
-		
+		}	
 	}
-    
-
 
     // Required KeyListener interface methods
     @Override public void keyTyped(KeyEvent e) {}
