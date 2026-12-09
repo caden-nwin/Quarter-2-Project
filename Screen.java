@@ -18,9 +18,6 @@ public class Screen extends JPanel implements KeyListener {
 
 	// Initialization Constructor
     Pong p = new Pong();
-    
-    private int bounceCount = p.getBounces();
-
 
 	public Screen() {
              setFocusable(true);
@@ -30,15 +27,7 @@ public class Screen extends JPanel implements KeyListener {
              // Set up KeyListening. requestFocusInWindow() directs focus to the current (this) JPanel
              this.requestFocusInWindow();
              this.addKeyListener(this);
-	    
-            // instantiate/initialize objects
-            
-
-
 	}
-
-    
-//testing git add -u
 
     //set the size of the JPanel container
 	@Override
@@ -54,18 +43,12 @@ public class Screen extends JPanel implements KeyListener {
         // Call the draw methods
 
         p.drawGame(g);
-        
-       
-
 
 	}
 
 
 
     public void animate() {
-
-        
-        
         while (true) {
             try {
                 Thread.sleep(10);
@@ -83,12 +66,9 @@ public class Screen extends JPanel implements KeyListener {
         
    }
 
+    @Override
 
-        @Override
-
-
-        public void keyPressed(KeyEvent e){
-
+    public void keyPressed(KeyEvent e){
 
 		//interpret key clicks
 		if (e.getKeyCode() == 38){   // up arrow
@@ -99,26 +79,17 @@ public class Screen extends JPanel implements KeyListener {
             p.player1Up(true);
 		}
 
-
-		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
             p.player2Down(true);
 		}
 
         if (e.getKeyCode() == 83){   // down arrow
             p.player1Down(true);
-		}
-
-
-
-		
+		}	
 	}
-    
-
 
     // Required KeyListener interface methods
     @Override public void keyTyped(KeyEvent e) {}
-
 
     @Override public void keyReleased(KeyEvent e) {
 
