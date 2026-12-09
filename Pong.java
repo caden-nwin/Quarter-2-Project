@@ -188,11 +188,11 @@ public class Pong { // testing github
     public void moveUp(int i) {
         if (i == 1) {
             if (y > -50) {
-                y-=5;
+                y-=8;
 		}
         } else if (i == 2) { //differentiates movement between the respective paddles
             if (y2 > -50) {
-                y2-=5;
+                y2-=8;
 		}
         }
 	}
@@ -200,11 +200,11 @@ public class Pong { // testing github
     public void moveDown(int j) {
         if (j == 1) {
             if(y+150 < 600) {
-		   y+=5;
+		        y+=8;
 		}
         } else if (j  ==2) {
             if(y2+150 < 600) {
-		   y2+=5;
+		        y2+=8;
 		}
 
         }
