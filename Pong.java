@@ -10,7 +10,7 @@ public class Pong { // testing github
 
 
     private int y, y2, ballX, ballY, realPY2, realPY, realCX, realCY;
-
+    private int ballSpeedMultiplier = 1;
     int xMovement = -4;
     int yMovement = -4;
     int bounces = 0;
@@ -47,7 +47,7 @@ public class Pong { // testing github
         }
         // Level 3 also has faster ball speed
         if (level == 3) {
-
+            ballSpeedMultiplier = 2;
         }
 
 
@@ -124,18 +124,18 @@ public class Pong { // testing github
 
         if (ballY <= -300) {
 
-        yMovement = 4;
+        yMovement = 4 * ballSpeedMultiplier;
 
         } else if (ballY >= 250) {
 
-        yMovement = -4;
+        yMovement = -4 * ballSpeedMultiplier;
 
         }
 
         if (realCX >= 0 && realCX <= 800) {
 
             if (realCX <= 75 && realCY > realPY-60 && realCY < realPY+60) {
-            xMovement = 4;
+            xMovement = 4 * ballSpeedMultiplier;
 
             bounces += 1;
 
@@ -149,11 +149,11 @@ public class Pong { // testing github
 
             if (realCY <= realPY && realCY+25 >= realPY) {
 
-            yMovement = -4;
+            yMovement = -4 * ballSpeedMultiplier;
 
             } else if (realCY+25 >= realPY+100 && realCY <= realPY+100) {
 
-            yMovement = 4;
+            yMovement = 4 * ballSpeedMultiplier;
 
             }
         }
