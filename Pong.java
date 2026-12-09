@@ -60,10 +60,7 @@ public class Pong { // testing github
 
     
       }
-      
 
-
-      // Example: Draw a score table. 
 
       public void paddleMovement() {
 
