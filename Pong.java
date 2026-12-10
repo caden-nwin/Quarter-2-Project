@@ -57,10 +57,15 @@ public class Pong { // testing github
             ballSpeedMultiplier = 2;
         }
 
+        
+
 
     
       }
+      
 
+
+      // Example: Draw a score table. 
 
       public void paddleMovement() {
 
@@ -126,17 +131,17 @@ public class Pong { // testing github
         ballX += xMovement;
         ballY += yMovement;
 
-        if (ballY <= -300) {
+        if (ballY <= -300) { //
 
         yMovement = 4 * ballSpeedMultiplier;
 
-        } else if (ballY >= 250) {
+        } else if (ballY >= 275) {
 
         yMovement = -4 * ballSpeedMultiplier;
 
         }
 
-        if (realBallX >= 0 && realBallX <= 800) {
+        if (realBallX >= 0 && realBallX <= 800) { 
 
             if (realBallX <= 75 && realBallY > realPY-60 && realBallY < realPY+60) {
             xMovement = 4 * ballSpeedMultiplier;
