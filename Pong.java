@@ -208,8 +208,23 @@ public class Pong { // testing github
 
             }
 
-}
+        
+
         }
+        
+        
+
+
+        }
+
+
+                if (realBallX > 800) {
+                    p1Score++;
+                    ballX = ballX-400;
+                } else if (realBallX < 0) {
+                    p2Score++;
+                    ballX = ballX+400;
+                }
         
     }
 
