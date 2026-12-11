@@ -33,8 +33,7 @@ public class Pong { // testing github
       
       public void drawGame(Graphics g) {
         // Start screen
-        g.setColor(Color.BLACK);
-        g.fillRect(0,0,800,600);
+        drawBackground(g);
         if (level == 0) {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Arial", Font.BOLD, 24));
@@ -68,9 +67,6 @@ public class Pong { // testing github
             g.drawString("LEVEL " + level/2 + " COMPLETE", 150, 300);
         }
     
-
-        
-        
         // End Screen
         if (level >= 6) {
             g.setColor(Color.WHITE);
@@ -80,71 +76,48 @@ public class Pong { // testing github
             g.setFont(new Font("Arial", Font.BOLD, 75));
             g.drawString("GAME OVER", 150, 300);
         }
-
-        
-
-
-    
       }
 
+        // Method that calls the methods which move the game
       public void startGame() {
-
         if (level == 1 || level == 3 || level == 5) {
-
             paddleMovement();
             ballMovement();
-
         }
-
-
       }
       
-
-
-      // Example: Draw a score table. 
-
+      // Method that allows the player paddles to move
       public void paddleMovement() {
 
         if (wPressed) {
-        moveUp(1);
+            moveUp(1);
         }
 
         if (sPressed) {
-        moveDown(1);
+            moveDown(1);
         }
 
         if (upPressed) {
-        moveUp(2);
+            moveUp(2);
         }
 
         if (downPressed) {
-        moveDown(2);
+            moveDown(2);
         }
 }
       
 
-      /* Draw the machine (this can be just a box or you can import an image) with the 3 numbers, current balance, 
-         and calls drawPayOut() */
+    // Method that draws the player's paddles
     public void drawPaddle(Graphics g) {
         g.setColor(Color.WHITE);
         g.fillRect(50, 50+y, 15, 100);
         g.fillRect(750, 50+y2, 15,100);
 
         realPY = 50+y;
-        realPY2 = 50+y2;
-        
+        realPY2 = 50+y2;    
     }
 
-    public boolean getPlay() {
-        if (level > 0) {
-            return true;
-        } else {
-            return false;
-        }
-    }
-
-   
-
+    // Method that draws the ball
     public void drawBall(Graphics g) {
         g.setColor(Color.WHITE);
         g.fillRect(400+ballX,300+ballY,25,25);
@@ -154,9 +127,7 @@ public class Pong { // testing github
         
     }
 
-    /*  realPY = 50+y;
-        realPY2 = 50+y2;
-        */
+    // Method that draws the background
     public void drawBackground(Graphics g) {
         g.setColor(Color.BLACK);
         g.fillRect(0,0,800,600);
@@ -231,9 +202,13 @@ public class Pong { // testing github
         if (realBallX > 800) {
             p1Score++;
             level++;
+            realBallX = 350;
+            ballX = 350;
         } else if (realBallX < 0) {
             p2Score++;
             level++;
+            realBallX = 350;
+            ballX = 350;
         }
         
     }
