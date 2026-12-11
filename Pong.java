@@ -77,6 +77,18 @@ public class Pong { // testing github
 
     
       }
+
+      public void startGame() {
+
+        if (level >=1) {
+
+            paddleMovement();
+            ballMovement();
+
+        }
+
+
+      }
       
 
 
