@@ -66,11 +66,8 @@ public class Screen extends JPanel implements KeyListener {
             }
             
 
-            if (pObj.getPlay()) { //if spacebar is clicked then play will start
-                pObj.ballMovement();
-                pObj.paddleMovement();
-                 //updates shapes
-            }
+            pObj.startGame();
+            
             repaint();
         }
         
