@@ -16,6 +16,7 @@ public class Pong { // testing github
     int xMovement = -4;
     int yMovement = -4;
     int bounces = 0;
+    private int p1Score = 0, p2Score = 0;
     private int level = 0;
     private boolean wPressed = false;
     private boolean sPressed = false;
@@ -40,12 +41,12 @@ public class Pong { // testing github
 
         } 
         // Levels other than the start screen need paddle and ball
-        else {
+        else if (level >= 1 && level < 4) {
             drawPaddle(g);
             drawBall(g);
         } 
         // Levels 2 and beyond need obstacles
-        if (level >= 2) {
+        if (level >= 2 && level < 4) {
 
 
             objects.createObstacles(g);
@@ -55,6 +56,15 @@ public class Pong { // testing github
         // Level 3 also has faster ball speed
         if (level == 3) {
             ballSpeedMultiplier = 2;
+        }
+        // End Screen
+        else if (level >= 4) {
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 24));
+            g.drawString("Player 1 Score: " + p1Score, 75, 400);
+            g.drawString("Player 2 Score: " + p2Score, 550, 400);
+            g.setFont(new Font("Arial", Font.BOLD, 75));
+            g.drawString("GAME OVER", 150, 300);
         }
 
         
