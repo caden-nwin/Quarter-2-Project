@@ -36,34 +36,43 @@ public class Pong { // testing github
         g.setColor(Color.BLACK);
         g.fillRect(0,0,800,600);
         if (level == 0) {
-        g.setColor(Color.WHITE);
-        g.setFont(new Font("Arial", Font.BOLD, 24));
-        g.drawString("Press SPACE to Start", 250, 300);
-        g.drawString("W/S Keys", 75, 300);
-        g.drawString("UP/DOWN Keys", 550, 300);
-        
-
-
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 24));
+            g.drawString("Press SPACE to Start", 250, 300);
+            g.drawString("W/S Keys", 75, 300);
+            g.drawString("UP/DOWN Keys", 550, 300);
+            
         } 
-        // Levels other than the start screen need paddle and ball
-        else if (level >= 1 && level < 4) {
+        // Game levels need the ball and paddle
+        else if (level == 1 || level == 3 || level == 5) {
             drawPaddle(g);
             drawBall(g);
+
+            // Second and third game levels need obstacles
+            if (level >= 3) {
+                objects.createObstacles(g);
+            }
+
+            // Final game level needs faster movement
+            if (level == 5) {
+                ballSpeedMultiplier = 2;
+            }
         } 
-        // Levels 2 and beyond need obstacles
-        if (level >= 2 && level < 4) {
-
-
-            objects.createObstacles(g);
-
-
+        // Pause screen between game levels
+        if (level == 2 || level == 4) {
+            g.setColor(Color.WHITE);
+            g.setFont(new Font("Arial", Font.BOLD, 24));
+            g.drawString("Player 1 Score: " + p1Score, 75, 400);
+            g.drawString("Player 2 Score: " + p2Score, 550, 400);
+            g.setFont(new Font("Arial", Font.BOLD, 45));
+            g.drawString("LEVEL " + level/2 + " COMPLETE", 150, 300);
         }
-        // Level 3 also has faster ball speed
-        if (level == 3) {
-            ballSpeedMultiplier = 2;
-        }
+    
+
+        
+        
         // End Screen
-        else if (level >= 4) {
+        if (level >= 6) {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Arial", Font.BOLD, 24));
             g.drawString("Player 1 Score: " + p1Score, 75, 400);
@@ -80,7 +89,7 @@ public class Pong { // testing github
 
       public void startGame() {
 
-        if (level >=1) {
+        if (level == 1 || level == 3 || level == 5) {
 
             paddleMovement();
             ballMovement();
@@ -217,14 +226,15 @@ public class Pong { // testing github
 
         }
 
-
-                if (realBallX > 800) {
-                    p1Score++;
-                    ballX = ballX-400;
-                } else if (realBallX < 0) {
-                    p2Score++;
-                    ballX = ballX+400;
-                }
+        /* Check if ball has left the screen
+        if it has, award a point and move to next level */
+        if (realBallX > 800) {
+            p1Score++;
+            level++;
+        } else if (realBallX < 0) {
+            p2Score++;
+            level++;
+        }
         
     }
 
