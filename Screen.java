@@ -17,14 +17,18 @@ public class Screen extends JPanel implements KeyListener {
 
 
 	// Initialization Constructor
-    Pong p = new Pong();
+    private Pong pObj;
+    
 
-    private int bounceCount = p.getBounces();
+
 
 
 	public Screen() {
+            pObj = new Pong();
              setFocusable(true);
              setLayout(null);
+             
+             
 
 
              // Set up KeyListening. requestFocusInWindow() directs focus to the current (this) JPanel
@@ -47,11 +51,8 @@ public class Screen extends JPanel implements KeyListener {
 	@Override
 	public void paintComponent(Graphics g){
 	    super.paintComponent(g);
-        p.drawBackground(g);
         // Call the draw methods
-
-        p.drawGame(g);
-
+        pObj.drawGame(g);
 	}
 
 
@@ -65,11 +66,12 @@ public class Screen extends JPanel implements KeyListener {
             }
             
 
-            if (p.getPlay()) { //if spacebar is clicked then play will start
-                p.ballMovement();
-                p.paddleMovement();
-                repaint(); //updates shapes
+            if (pObj.getPlay()) { //if spacebar is clicked then play will start
+                pObj.ballMovement();
+                pObj.paddleMovement();
+                 //updates shapes
             }
+            repaint();
         }
         
    }
@@ -81,27 +83,26 @@ public class Screen extends JPanel implements KeyListener {
 
 		//interpret key clicks
 		if (e.getKeyCode() == 38){   // up arrow
-            p.player2Up(true);
+            pObj.player2Up(true);
 		}
         if (e.getKeyCode() == 87){   // W pressed
-            p.player1Up(true);
+            pObj.player1Up(true);
 		}
 
 
 		if (e.getKeyCode() == 40){   // down arrow
-            p.player2Down(true);
+            pObj.player2Down(true);
 		}
         if (e.getKeyCode() == 83){   // down arrow
-            p.player1Down(true);
+            pObj.player1Down(true);
 		}	
 
         if (e.getKeyCode() == 57) {    // 9 key
-            p.levelIncrease(true);
+            pObj.levelIncrease(true);
         }
 
         if (e.getKeyCode() == 32) {    // space key
-            p.levelIncrease(false);
-            repaint();
+            pObj.levelIncrease(false);
         }
         
 	}
@@ -113,21 +114,21 @@ public class Screen extends JPanel implements KeyListener {
 
 
         if (e.getKeyCode() == 38){   // up arrow
-            p.player2Up(false);
+            pObj.player2Up(false);
 		}
 
         if (e.getKeyCode() == 87){   // w key
-            p.player1Up(false);
+            pObj.player1Up(false);
 		}
 
 
 		//interpret key clicks
 		if (e.getKeyCode() == 40){   // down arrow
-            p.player2Down(false);
+            pObj.player2Down(false);
 		}
 
         if (e.getKeyCode() == 83){   // s key
-            p.player1Down(false);
+            pObj.player1Down(false);
 		}
 
 

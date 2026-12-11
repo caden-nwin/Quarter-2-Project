@@ -21,6 +21,7 @@ public class Pong { // testing github
     private boolean sPressed = false;
     private boolean upPressed = false;
     private boolean downPressed = false;
+    
 
     
 
@@ -31,12 +32,16 @@ public class Pong { // testing github
       
       public void drawGame(Graphics g) {
         // Start screen
+        g.setColor(Color.BLACK);
+        g.fillRect(0,0,800,600);
         if (level == 0) {
         g.setColor(Color.WHITE);
         g.setFont(new Font("Arial", Font.BOLD, 24));
         g.drawString("Press SPACE to Start", 250, 300);
         g.drawString("W/S Keys", 75, 300);
         g.drawString("UP/DOWN Keys", 550, 300);
+        
+
 
         } 
         // Levels other than the start screen need paddle and ball
