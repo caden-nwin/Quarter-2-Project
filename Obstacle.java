@@ -2,28 +2,47 @@ import java.awt.Graphics;
 import java.awt.Color;
 public class Obstacle {
 
+    int y;
     Obstacle[] obs = new Obstacle[4];
 
-    int y;
 
     public Obstacle(int y) {
-        this.y = y;
+
         
+    this.y = y;
+
     }
 
     // Method or separate constructor to populate the array
     public void createObstacles(Graphics g) {
 
         for (int i = 0; i < obs.length; i++) {
+            if (obs[i] == null) {
             obs[i] = new Obstacle(100 + 120 * i);
+            }
         }
-        
+
+       
 
         for (Obstacle each : obs) {
             g.setColor(Color.WHITE);
             g.fillRect(375, each.y, 25, 40);
         }
     }
+
+    public boolean checkCollision(int ballX, int ballY) {
+
+    for (Obstacle each : obs) {
+
+        if (ballX + 15 >= 375 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */&& ballY+20 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
+
+            return true;
+        }
+    }
+
+    return false;
+}
+
 
     
 

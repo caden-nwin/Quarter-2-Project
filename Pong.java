@@ -210,6 +210,13 @@ public class Pong { // testing github
             realBallX = 350;
             ballX = 350;
         }
+
+        if (level == 3 || level == 5) {
+
+            if (objects.checkCollision(realBallX, realBallY)) {
+                xMovement = -xMovement;
+            }
+        }
         
     }
 
