@@ -215,8 +215,13 @@ public class Pong { // testing github
 
         if (level == 3 || level == 5) {
 
-            if (objects.checkCollision(realBallX, realBallY)) {
+            if (objects.checkSideCollision(realBallX, realBallY)) {
+                
                 xMovement = -xMovement;
+            }
+
+            if (objects.checkTopCollision(realBallX, realBallY)) {
+                yMovement = -yMovement;
             }
         }
         

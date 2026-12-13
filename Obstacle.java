@@ -7,6 +7,7 @@ public class Obstacle {
 
 
     public Obstacle(int y) {
+        
 
         
     this.y = y;
@@ -30,18 +31,31 @@ public class Obstacle {
         }
     }
 
-    public boolean checkCollision(int ballX, int ballY) {
+    public boolean checkSideCollision(int ballX, int ballY) {
 
-    for (Obstacle each : obs) {
+        for (Obstacle each : obs) {
 
-        if (ballX >= 375 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */&& ballY+20 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
+            if (ballX >= 350 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */) {
 
-            return true;
+                return true;
+            }
         }
+
+        return false;
     }
 
-    return false;
-}
+    public boolean checkTopCollision(int ballX, int ballY) {
+        for (Obstacle each : obs) {
+
+            if (ballY+25 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
+                return true;
+            }
+
+            
+        }
+
+        return false;
+    }
 
 
     
