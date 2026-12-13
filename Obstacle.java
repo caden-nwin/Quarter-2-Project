@@ -34,7 +34,7 @@ public class Obstacle {
 
     for (Obstacle each : obs) {
 
-        if (ballX + 15 >= 375 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */&& ballY+20 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
+        if (ballX >= 375 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */&& ballY+20 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
 
             return true;
         }

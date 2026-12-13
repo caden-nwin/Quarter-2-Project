@@ -110,7 +110,7 @@ public class Pong { // testing github
     // Method that draws the player's paddles
     public void drawPaddle(Graphics g) {
         g.setColor(Color.WHITE);
-        g.fillRect(50, 50+y, 15, 100);
+        g.fillRect(50, 50+y, 15, 100); //PADDLE DIMENSIONS!!!! 
         g.fillRect(750, 50+y2, 15,100);
 
         realPY = 50+y;
@@ -120,7 +120,7 @@ public class Pong { // testing github
     // Method that draws the ball
     public void drawBall(Graphics g) {
         g.setColor(Color.WHITE);
-        g.fillRect(400+ballX,300+ballY,25,25);
+        g.fillRect(400+ballX,300+ballY,25,25); /* BALL RADIUS */ /* BALL RADIUS */ ///////////!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
         realBallX = 400+ballX;
         realBallY = 300+ballY;
@@ -137,6 +137,8 @@ public class Pong { // testing github
         
         ballX += xMovement;
         ballY += yMovement;
+        realBallX = 400 + ballX;
+        realBallY = 300 + ballY;
 
         if (ballY <= -300) { //
 
