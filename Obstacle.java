@@ -10,7 +10,7 @@ public class Obstacle {
         
 
         
-    this.y = y;
+        this.y = y;
 
     }
 

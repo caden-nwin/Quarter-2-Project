@@ -11,7 +11,7 @@ public class Pong { // testing github
 
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
     private int ballSpeedMultiplier = 1;
-    Obstacle objects = new Obstacle(5);
+    Obstacle objects = new Obstacle();
 
     int xMovement = -4;
     int yMovement = -4;
@@ -158,7 +158,7 @@ public class Pong { // testing github
             bounces += 1;
 
         } else if (realBallX >= 725 && realBallY > realPY2-60 && realBallY < realPY2+60) {
-            xMovement = -4; //testing -u
+            xMovement = -4; 
 
             bounces+=1;
         }
@@ -200,19 +200,29 @@ public class Pong { // testing github
         }
 
         /* Check if ball has left the screen
-        if it has, award a point and move to next level */
+        if it has, award a point and move to next level
+        and reset the ball's position */
         if (realBallX > 800) {
             p1Score++;
             level++;
-            realBallX = 350;
-            ballX = 350;
+            realBallX = 30;
+            ballX = 30;
+            ballY = 275;
+            realBallY = 275;
+            xMovement = 4;
+            yMovement = 0;
         } else if (realBallX < 0) {
             p2Score++;
             level++;
-            realBallX = 350;
-            ballX = 350;
+            realBallX = 770;
+            ballX = 770;
+            ballY = 275;
+            realBallY = 275;
+            xMovement = -4;
+            yMovement = 0;
         }
 
+        // if the level included the barriers, check for collisions with them
         if (level == 3 || level == 5) {
 
             if (objects.checkSideCollision(realBallX, realBallY)) {
