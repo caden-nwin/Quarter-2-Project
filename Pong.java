@@ -79,6 +79,16 @@ public class Pong { // testing github
             g.drawString("Player 2 Score: " + p2Score, 550, 400);
             g.setFont(new Font("Arial", Font.BOLD, 75));
             g.drawString("GAME OVER", 150, 300);
+
+            // Print the winner
+            g.setFont(new Font("Arial", Font.BOLD, 50));
+            if (p1Score > p2Score) {
+                g.drawString("Player 1 Wins!", 220, 500);
+            } else if (p2Score > p1Score) {
+                g.drawString("Player 1 Wins!", 220, 500);
+            } else {
+                g.drawString("TIE GAME!", 250, 500);
+            }
         }
       }
 
