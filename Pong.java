@@ -14,8 +14,8 @@ public class Pong { // testing github
     private int ballSpeedMultiplier = 2;
     Obstacle objects = new Obstacle(5);
 
-    int xMovement = -4;
-    int yMovement = -4;
+    int xMovement = -2;
+    int yMovement = -2;
     int bounces = 0;
     private int p1Score = 0, p2Score = 0;
     private int level = 0;
@@ -67,8 +67,9 @@ public class Pong { // testing github
             g.setFont(new Font("Arial", Font.BOLD, 24));
             g.drawString("Player 1 Score: " + p1Score, 75, 400);
             g.drawString("Player 2 Score: " + p2Score, 550, 400);
+            g.drawString("Press SPACE to Start", 250, 300);
             g.setFont(new Font("Arial", Font.BOLD, 45));
-            g.drawString("LEVEL " + level/2 + " COMPLETE", 150, 300);
+            g.drawString("LEVEL " + level/2 + " COMPLETE", 150, 200);
         }
     
         // End Screen
@@ -304,7 +305,7 @@ public class Pong { // testing github
         if (ninePressed) {
             level++;
         } else {
-            if (level == 0) {
+            if (level == 0 || level == 2 || level ==4) {
                 level++;
             }
         }   
