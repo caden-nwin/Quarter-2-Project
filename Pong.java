@@ -12,7 +12,7 @@ public class Pong { // testing github
 
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
     private int ballSpeedMultiplier = 1;
-    Obstacle objects = new Obstacle();
+    Obstacle objects = new Obstacle(5);
 
     int xMovement = -4;
     int yMovement = -4;
