@@ -86,7 +86,7 @@ public class Pong { // testing github
             if (p1Score > p2Score) {
                 g.drawString("Player 1 Wins!", 220, 500);
             } else if (p2Score > p1Score) {
-                g.drawString("Player 1 Wins!", 220, 500);
+                g.drawString("Player 2 Wins!", 220, 500);
             } else {
                 g.drawString("TIE GAME!", 250, 500);
             }
