@@ -144,27 +144,27 @@ public class Pong { // testing github
         realBallX = 400 + ballX;
         realBallY = 300 + ballY;
 
-        if (ballY <= -300) { //
+        if (ballY <= -300) { //wall collisions
 
         yMovement = 2 * ballSpeedMultiplier;
 
         } else if (ballY >= 275) {
 
-        yMovement = -2 * ballSpeedMultiplier;
+        yMovement = -2 * ballSpeedMultiplier; //top wall collision
 
         }
+
+
 
         if (realBallX >= 0 && realBallX <= 800) { 
 
             if (realBallX <= 75 && realBallY > realPY-60 && realBallY < realPY+60) {
-            xMovement = 2 * ballSpeedMultiplier;
+                xMovement = 2 * ballSpeedMultiplier;
 
-            bounces += 1;
 
         } else if (realBallX >= 725 && realBallY > realPY2-60 && realBallY < realPY2+60) {
             xMovement = -2 * ballSpeedMultiplier; 
 
-            bounces+=1;
         }
 
         if (realBallX <= 75 && realBallX >= 50) {
@@ -181,7 +181,7 @@ public class Pong { // testing github
         }
 
 
-        if (realBallX >= 725 && realBallX <= 765) {
+        if (realBallX >= 725 && realBallX <= 765) { 
 
 
             if (realBallY <= realPY2 && realBallY+25 >= realPY2) {
