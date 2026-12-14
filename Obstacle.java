@@ -17,12 +17,6 @@ public class Obstacle {
     // Method or separate constructor to populate the array
     public void createObstacles(Graphics g) {
 
-        for (int i = 0; i < obs.length; i++) {
-            if (obs[i] == null) {
-            obs[i] = new Obstacle(100 + 120 * i);
-            }
-        }
-
        
 
         for (Obstacle each : obs) {
@@ -31,31 +25,44 @@ public class Obstacle {
         }
     }
 
-    public boolean checkSideCollision(int ballX, int ballY) {
+    public void initializeObstacles() {
 
-        for (Obstacle each : obs) {
+        for (int i = 0; i < obs.length; i++) {
+            obs[i] = new Obstacle(100 + 120 * i);
+        }
 
-            if (ballX >= 350 /* Rectangle's left edge*/ && ballX <= 400 /* right edge */) {
+    }
 
+    public boolean checkSideCollision(int ballX, int ballY, int xMovement) {
+
+    for (Obstacle each : obs) {
+
+        if (ballY + 25 > each.y && ballY < each.y + 40) {
+
+            if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) {
                 return true;
             }
         }
+    }
 
         return false;
     }
 
-    public boolean checkTopCollision(int ballX, int ballY) {
-        for (Obstacle each : obs) {
+    public boolean checkTopCollision(int ballX, int ballY, int yMovement) {
 
-            if (ballY+25 >= each.y /* obstacle top */ && ballY <= each.y + 40 /*obstacle bottom */) {
+    for (Obstacle each : obs) {
+
+        if (ballX + 25 > 375 && ballX < 400) {
+
+            if ((yMovement > 0 && ballY < each.y && ballY + 25 >= each.y) || (yMovement < 0 && ballY <= each.y + 40 && ballY + 25 > each.y + 40)) {
                 return true;
             }
 
-            
         }
-
-        return false;
     }
+
+    return false;
+}
 
 
     
