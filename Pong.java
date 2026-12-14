@@ -7,11 +7,14 @@ public class Pong { // testing github
 
 
        // Instance Variables
+       
 
 
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
     private int ballSpeedMultiplier = 1;
     Obstacle objects = new Obstacle(5);
+    
+
 
     int xMovement = -4;
     int yMovement = -4;
@@ -22,6 +25,8 @@ public class Pong { // testing github
     private boolean sPressed = false;
     private boolean upPressed = false;
     private boolean downPressed = false;
+
+    
     
 
     
@@ -33,6 +38,7 @@ public class Pong { // testing github
       
       public void drawGame(Graphics g) {
         // Start screen
+        objects.initializeObstacles();
         drawBackground(g);
         if (level == 0) {
             g.setColor(Color.WHITE);
@@ -215,12 +221,12 @@ public class Pong { // testing github
 
         if (level == 3 || level == 5) {
 
-            if (objects.checkSideCollision(realBallX, realBallY)) {
+            if (objects.checkSideCollision(realBallX, realBallY, xMovement)) {
                 
                 xMovement = -xMovement;
             }
 
-            if (objects.checkTopCollision(realBallX, realBallY)) {
+            if (objects.checkTopCollision(realBallX, realBallY, yMovement)) {
                 yMovement = -yMovement;
             }
         }
