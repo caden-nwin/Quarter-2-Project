@@ -11,7 +11,7 @@ public class Pong { // testing github
 
 
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
-    private int ballSpeedMultiplier = 1;
+    private int ballSpeedMultiplier = 2;
     Obstacle objects = new Obstacle(5);
 
     int xMovement = -4;
@@ -58,7 +58,7 @@ public class Pong { // testing github
 
             // Final game level needs faster movement
             if (level == 5) {
-                ballSpeedMultiplier = 2;
+                ballSpeedMultiplier = 3;
             }
         } 
         // Pause screen between game levels
@@ -146,23 +146,23 @@ public class Pong { // testing github
 
         if (ballY <= -300) { //
 
-        yMovement = 4 * ballSpeedMultiplier;
+        yMovement = 2 * ballSpeedMultiplier;
 
         } else if (ballY >= 275) {
 
-        yMovement = -4 * ballSpeedMultiplier;
+        yMovement = -2 * ballSpeedMultiplier;
 
         }
 
         if (realBallX >= 0 && realBallX <= 800) { 
 
             if (realBallX <= 75 && realBallY > realPY-60 && realBallY < realPY+60) {
-            xMovement = 4 * ballSpeedMultiplier;
+            xMovement = 2 * ballSpeedMultiplier;
 
             bounces += 1;
 
         } else if (realBallX >= 725 && realBallY > realPY2-60 && realBallY < realPY2+60) {
-            xMovement = -4; 
+            xMovement = -2 * ballSpeedMultiplier; 
 
             bounces+=1;
         }
@@ -171,11 +171,11 @@ public class Pong { // testing github
 
             if (realBallY <= realPY && realBallY+25 >= realPY) {
 
-            yMovement = -4 * ballSpeedMultiplier;
+            yMovement = -2 * ballSpeedMultiplier;
 
             } else if (realBallY+25 >= realPY+100 && realBallY <= realPY+100) {
 
-            yMovement = 4 * ballSpeedMultiplier;
+            yMovement = 2 * ballSpeedMultiplier;
 
             }
         }
@@ -186,11 +186,11 @@ public class Pong { // testing github
 
             if (realBallY <= realPY2 && realBallY+25 >= realPY2) {
 
-            yMovement = -4;
+            yMovement = -2 * ballSpeedMultiplier;
 
             } else if (realBallY+25 >= realPY2+100 && realBallY <= realPY2+100) {
 
-            yMovement = 4;
+            yMovement = 2 * ballSpeedMultiplier;
 
             }
 
@@ -209,21 +209,21 @@ public class Pong { // testing github
         if (realBallX > 800) {
             p1Score++;
             level++;
-            realBallX = 30;
-            ballX = 30;
-            ballY = 275;
-            realBallY = 275;
-            xMovement = 4;
-            yMovement = 0;
+            realBallX = 0;
+            ballX = 0;
+            ballY = 0;
+            realBallY = 0;
+            xMovement = 2;
+            yMovement = 2;
         } else if (realBallX < 0) {
             p2Score++;
             level++;
-            realBallX = 770;
-            ballX = 770;
-            ballY = 275;
-            realBallY = 275;
-            xMovement = -4;
-            yMovement = 0;
+            realBallX = 0;
+            ballX = 0;
+            ballY = 0;
+            realBallY = 0;
+            xMovement = -2;
+            yMovement = 2;
         }
 
         // if the level included the barriers, check for collisions with them
