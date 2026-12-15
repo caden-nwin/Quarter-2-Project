@@ -25,7 +25,7 @@ public class Obstacle {
         }
     }
 
-    public void initializeObstacles() {
+    public void setObstacles() {
 
         for (int i = 0; i < obs.length; i++) {
             obs[i] = new Obstacle(100 + 120 * i);
@@ -39,7 +39,9 @@ public class Obstacle {
 
         if (ballY + 25 > each.y && ballY < each.y + 40) {
 
-            if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) {
+            /*if the ball is positive, and is on the left side then collision is detected*/
+            //this is to c
+            if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) { 
                 return true;
             }
         }

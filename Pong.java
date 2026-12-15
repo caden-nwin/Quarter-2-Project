@@ -5,6 +5,10 @@ import java.awt.Font;
 
 public class Pong { // testing github
 
+    public Pong () {
+        objects.setObstacles();
+    }
+
 
     // Instance Variables
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
@@ -23,7 +27,7 @@ public class Pong { // testing github
     // Method that draws the game, adding different elements for different levels
     public void drawGame(Graphics g) {
         // Always draw the background
-        objects.initializeObstacles();
+        
         drawBackground(g);
         // Write instructions on start screen
         if (level == 0) {
@@ -145,14 +149,16 @@ public class Pong { // testing github
 
         }
 
-        if (realBallX <= 75 && realBallX >=70 && realBallY > realPY && realBallY < realPY+60) {
+        if (xMovement < 0 && realBallX <= 65 && realBallX + 25 >= 50 && realBallY + 25 > realPY && realBallY < realPY + 100) {//p1 paddle collision
+
             xMovement = 2 * ballSpeedMultiplier;
+        }
 
-        } 
-        
-        if (realBallX >= 725 && realBallX <= 750 && realBallY > realPY2 && realBallY < realPY2+60) {
-            xMovement = -2 * ballSpeedMultiplier; 
 
+
+        if (xMovement > 0 && realBallX + 25 >= 750 && realBallX <= 765 && realBallY + 25 > realPY2 && realBallY < realPY2 + 100) { //p2 paddle collision
+
+        xMovement = -2 * ballSpeedMultiplier;
         }
 
         if (realBallX <= 75 && realBallX >= 50) {
