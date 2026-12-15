@@ -103,6 +103,9 @@ public class Pong { // testing github
       // Method that allows the player paddles to move
       public void paddleMovement() {
 
+        realPY = 50+y;
+        realPY2 = 50+y2;    
+
         if (wPressed) {
             moveUp(1);
         }
@@ -118,6 +121,8 @@ public class Pong { // testing github
         if (downPressed) {
             moveDown(2);
         }
+
+        
 }
       
 
@@ -127,8 +132,7 @@ public class Pong { // testing github
         g.fillRect(50, 50+y, 15, 100); //PADDLE DIMENSIONS!!!! 
         g.fillRect(750, 50+y2, 15,100);
 
-        realPY = 50+y;
-        realPY2 = 50+y2;    
+        
     }
 
     // Method that draws the ball
@@ -165,53 +169,51 @@ public class Pong { // testing github
         }
 
 
-
-        if (realBallX >= 0 && realBallX <= 800) { 
-
-            if (realBallX <= 75 && realBallY > realPY-60 && realBallY < realPY+60) {
-                xMovement = 2 * ballSpeedMultiplier;
+        if (realBallX <= 75 && realBallX >=70 && realBallY > realPY && realBallY < realPY+60) {
+            xMovement = 2 * ballSpeedMultiplier;
 
 
-        } else if (realBallX >= 725 && realBallY > realPY2-60 && realBallY < realPY2+60) {
+        } 
+        
+        if (realBallX >= 725 && realBallX <= 750 && realBallY > realPY2 && realBallY < realPY2+60) {
             xMovement = -2 * ballSpeedMultiplier; 
 
         }
 
+
+
         if (realBallX <= 75 && realBallX >= 50) {
 
-            if (realBallY <= realPY && realBallY+25 >= realPY) {
-
-            yMovement = -2 * ballSpeedMultiplier;
-
-            } else if (realBallY+25 >= realPY+100 && realBallY <= realPY+100) {
-
-            yMovement = 2 * ballSpeedMultiplier;
-
-            }
-        }
-
-
-        if (realBallX >= 725 && realBallX <= 765) { 
-
-
-            if (realBallY <= realPY2 && realBallY+25 >= realPY2) {
-
-            yMovement = -2 * ballSpeedMultiplier;
-
-            } else if (realBallY+25 >= realPY2+100 && realBallY <= realPY2+100) {
-
-            yMovement = 2 * ballSpeedMultiplier;
-
+        // Ball hits top of paddle
+            if (realBallY + 25 >= realPY && realBallY < realPY) {
+                yMovement = -2 * ballSpeedMultiplier;
             }
 
-        
+        // Ball hits bottom of paddle
+            if (realBallY <= realPY + 100 && realBallY + 25 > realPY + 100) {
+                yMovement = 2 * ballSpeedMultiplier;
+            }
+
+        }
+
+        if (realBallX >= 725 && realBallX <= 765) {
+
+        // Ball hits top of paddle
+        if (realBallY + 25 >= realPY2 && realBallY < realPY2) {
+            yMovement = -2 * ballSpeedMultiplier;
+        }
+
+        // Ball hits bottom of paddle
+        else if (realBallY <= realPY2 + 100 && realBallY + 25 > realPY2 + 100) {
+            yMovement = 2 * ballSpeedMultiplier;
+        }
 
         }
         
         
 
 
-        }
+        
 
         /* Check if ball has left the screen
         if it has, award a point and move to next level
