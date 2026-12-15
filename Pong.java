@@ -14,8 +14,8 @@ public class Pong { // testing github
     private int ballSpeedMultiplier = 2;
     Obstacle objects = new Obstacle(5);
 
-    int xMovement = -2;
-    int yMovement = -2;
+    int xMovement = -4;
+    int yMovement = -4;
     int bounces = 0;
     private int p1Score = 0, p2Score = 0;
     private int level = 0;
@@ -226,8 +226,8 @@ public class Pong { // testing github
             ballX = 0;
             ballY = 0;
             realBallY = 0;
-            xMovement = 2;
-            yMovement = 2;
+            xMovement = 4;
+            yMovement = 4;
         } else if (realBallX < 0) {
             p2Score++;
             level++;
@@ -235,8 +235,8 @@ public class Pong { // testing github
             ballX = 0;
             ballY = 0;
             realBallY = 0;
-            xMovement = -2;
-            yMovement = 2;
+            xMovement = -4;
+            yMovement = 4;
         }
 
         // if the level included the barriers, check for collisions with them
