@@ -16,7 +16,6 @@ public class Pong { // testing github
     Obstacle objects = new Obstacle(5);
     int xMovement = -4;
     int yMovement = -4;
-    int bounces = 0;
     private int p1Score = 0, p2Score = 0;
     private int level = 0;
     private boolean wPressed = false;
