@@ -6,14 +6,10 @@ import java.awt.Font;
 public class Pong { // testing github
 
 
-       // Instance Variables
-       
-
-
+    // Instance Variables
     private int y, y2, ballX, ballY, realPY2, realPY, realBallX, realBallY;
     private int ballSpeedMultiplier = 2;
     Obstacle objects = new Obstacle(5);
-
     int xMovement = -4;
     int yMovement = -4;
     int bounces = 0;
@@ -24,39 +20,29 @@ public class Pong { // testing github
     private boolean upPressed = false;
     private boolean downPressed = false;
 
-    
-    
-
-    
-
-
-
-
-      // Constructor
-      
-      public void drawGame(Graphics g) {
-        // Start screen
+    // Method that draws the game, adding different elements for different levels
+    public void drawGame(Graphics g) {
+        // Always draw the background
         objects.initializeObstacles();
         drawBackground(g);
+        // Write instructions on start screen
         if (level == 0) {
             g.setColor(Color.WHITE);
             g.setFont(new Font("Arial", Font.BOLD, 24));
             g.drawString("Press SPACE to Start", 250, 300);
             g.drawString("W/S Keys", 75, 300);
             g.drawString("UP/DOWN Keys", 550, 300);
-            
         } 
-        // Game levels need the ball and paddle
+        // Levels with gameplay need the ball and paddle
         else if (level == 1 || level == 3 || level == 5) {
             drawPaddle(g);
             drawBall(g);
 
-            // Second and third game levels need obstacles
+            // Second and third game levels also need obstacles
             if (level >= 3) {
                 objects.createObstacles(g);
             }
-
-            // Final game level needs faster movement
+            // Final game level also needs faster movement
             if (level == 5) {
                 ballSpeedMultiplier = 3;
             }
@@ -91,19 +77,18 @@ public class Pong { // testing github
                 g.drawString("TIE GAME!", 250, 500);
             }
         }
-      }
+    }
 
-        // Method that calls the methods which move the game
-      public void startGame() {
+    // Method that calls the methods which move the game
+    public void startGame() {
         if (level == 1 || level == 3 || level == 5) {
             paddleMovement();
             ballMovement();
         }
-      }
+    }
       
-      // Method that allows the player paddles to move
-      public void paddleMovement() {
-
+     // Method that allows the player paddles to move
+    public void paddleMovement() {
         realPY = 50+y;
         realPY2 = 50+y2;    
 
@@ -121,29 +106,22 @@ public class Pong { // testing github
 
         if (downPressed) {
             moveDown(2);
-        }
+        }    
+    }     
 
-        
-}
-      
-
-    // Method that draws the player's paddles
+    // Method that draws the players' paddles
     public void drawPaddle(Graphics g) {
         g.setColor(Color.WHITE);
-        g.fillRect(50, 50+y, 15, 100); //PADDLE DIMENSIONS!!!! 
-        g.fillRect(750, 50+y2, 15,100);
-
-        
+        g.fillRect(50, 50+y, 15, 100); 
+        g.fillRect(750, 50+y2, 15,100);    
     }
 
     // Method that draws the ball
     public void drawBall(Graphics g) {
         g.setColor(Color.WHITE);
-        g.fillRect(400+ballX,300+ballY,25,25); /* BALL RADIUS */ /* BALL RADIUS */ ///////////!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
+        g.fillRect(400+ballX,300+ballY,25,25); 
         realBallX = 400+ballX;
         realBallY = 300+ballY;
-        
     }
 
     // Method that draws the background
@@ -152,27 +130,23 @@ public class Pong { // testing github
         g.fillRect(0,0,800,600);
     }
 
+    // Method that consists of all of the ball movement logic
     public void ballMovement() {
-        
         ballX += xMovement;
         ballY += yMovement;
         realBallX = 400 + ballX;
         realBallY = 300 + ballY;
 
         if (ballY <= -300) { //wall collisions
-
-        yMovement = 2 * ballSpeedMultiplier;
+            yMovement = 2 * ballSpeedMultiplier;
 
         } else if (ballY >= 275) {
-
-        yMovement = -2 * ballSpeedMultiplier; //top wall collision
+            yMovement = -2 * ballSpeedMultiplier; //top wall collision
 
         }
 
-
         if (realBallX <= 75 && realBallX >=70 && realBallY > realPY && realBallY < realPY+60) {
             xMovement = 2 * ballSpeedMultiplier;
-
 
         } 
         
@@ -181,16 +155,13 @@ public class Pong { // testing github
 
         }
 
-
-
         if (realBallX <= 75 && realBallX >= 50) {
-
-        // Ball hits top of paddle
+            // Ball hits top of paddle
             if (realBallY + 25 >= realPY && realBallY < realPY) {
                 yMovement = -2 * ballSpeedMultiplier;
             }
 
-        // Ball hits bottom of paddle
+            // Ball hits bottom of paddle
             if (realBallY <= realPY + 100 && realBallY + 25 > realPY + 100) {
                 yMovement = 2 * ballSpeedMultiplier;
             }
@@ -198,27 +169,21 @@ public class Pong { // testing github
         }
 
         if (realBallX >= 725 && realBallX <= 765) {
+            // Ball hits top of paddle
+            if (realBallY + 25 >= realPY2 && realBallY < realPY2) {
+                yMovement = -2 * ballSpeedMultiplier;
+            }
 
-        // Ball hits top of paddle
-        if (realBallY + 25 >= realPY2 && realBallY < realPY2) {
-            yMovement = -2 * ballSpeedMultiplier;
-        }
-
-        // Ball hits bottom of paddle
-        else if (realBallY <= realPY2 + 100 && realBallY + 25 > realPY2 + 100) {
-            yMovement = 2 * ballSpeedMultiplier;
-        }
-
+            // Ball hits bottom of paddle
+            else if (realBallY <= realPY2 + 100 && realBallY + 25 > realPY2 + 100) {
+                yMovement = 2 * ballSpeedMultiplier;
+            }
         }
         
-        
-
-
-        
-
         /* Check if ball has left the screen
-        if it has, award a point and move to next level
-        and reset the ball's position */
+        if it has, award a point, move to next level,
+        and reset the ball's position. 
+        Ball went out on the right*/
         if (realBallX > 800) {
             p1Score++;
             level++;
@@ -228,6 +193,7 @@ public class Pong { // testing github
             realBallY = 0;
             xMovement = 4;
             yMovement = 4;
+        // Ball went out on the left
         } else if (realBallX < 0) {
             p2Score++;
             level++;
@@ -243,7 +209,6 @@ public class Pong { // testing github
         if (level == 3 || level == 5) {
 
             if (objects.checkSideCollision(realBallX, realBallY, xMovement)) {
-                
                 xMovement = -xMovement;
             }
 
@@ -251,67 +216,65 @@ public class Pong { // testing github
                 yMovement = -yMovement;
             }
         }
-        
     }
 
-
+    /* Method that moves a paddle up
+    Parameter tells the method which paddle to move */
     public void moveUp(int i) {
         if (i == 1) {
             if (y > -50) {
                 y-=8;
-		}
+		    }
         } else if (i == 2) { //differentiates movement between the respective paddles
             if (y2 > -50) {
                 y2-=8;
-		}
+		    }
         }
 	}
 
+    /* Method that moves a paddle down
+    Parameter tells the method which paddle to move */
     public void moveDown(int j) {
         if (j == 1) {
             if(y+150 < 600) {
 		        y+=8;
-		}
+		    }
         } else if (j  ==2) {
             if(y2+150 < 600) {
 		        y2+=8;
-		}
-
-        }
-		
+		    }
+        }	
 	}
 
-    public int getBounces() {
-
-        return bounces;
-
-    }
-
     public void player1Up(boolean pressed) {
-    wPressed = pressed;
+        wPressed = pressed;
     }
 
     public void player1Down(boolean pressed) {
-    sPressed = pressed;
+        sPressed = pressed;
     }
 
     public void player2Up(boolean pressed) {
-    upPressed = pressed;
+        upPressed = pressed;
     }
 
     public void player2Down(boolean pressed) {
-    downPressed = pressed;
+        downPressed = pressed;
     }
 
+    /* Method that increases the level variable
+    This moves the game on to the next screen
+    (which could either be an instructions screen or game level) */
     public void levelIncrease(boolean ninePressed) {
+        // If 9 was pressed, always increase the level
         if (ninePressed) {
             level++;
         } else {
+            /* If space bar was pressed, only increase the level if 
+            the current screen tells the used to press the space bar */
             if (level == 0 || level == 2 || level ==4) {
                 level++;
             }
         }   
     }
-     
-
 }
