@@ -225,7 +225,7 @@ public class Pong { // testing github
             if (y > -50) {
                 y-=8;
 		    }
-        } else if (i == 2) { //differentiates movement between the respective paddles
+        } else if (i == 2) {
             if (y2 > -50) {
                 y2-=8;
 		    }
