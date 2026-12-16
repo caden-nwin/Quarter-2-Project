@@ -32,8 +32,7 @@ public class Obstacle {
         for (Obstacle each : obs) {
 
             if (ballY + 25 > each.y && ballY < each.y + 40) {
-                /*if the ball is positive, and is on the left side then collision is detected*/
-                //this is to c
+                //if the ball is positive, and is on the left side then collision is detected
                 if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) { 
                     return true;
                 }
