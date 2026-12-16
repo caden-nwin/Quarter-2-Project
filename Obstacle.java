@@ -2,22 +2,17 @@ import java.awt.Graphics;
 import java.awt.Color;
 public class Obstacle {
 
+    // Instance variables
     int y;
     Obstacle[] obs = new Obstacle[4];
 
-
-    public Obstacle(int y) {
-        
-
-        
+    // Constructor
+    public Obstacle(int y) {    
         this.y = y;
-
     }
 
     // Method or separate constructor to populate the array
     public void createObstacles(Graphics g) {
-
-       
 
         for (Obstacle each : obs) {
             g.setColor(Color.WHITE);
@@ -34,19 +29,16 @@ public class Obstacle {
     }
 
     public boolean checkSideCollision(int ballX, int ballY, int xMovement) {
+        for (Obstacle each : obs) {
 
-    for (Obstacle each : obs) {
-
-        if (ballY + 25 > each.y && ballY < each.y + 40) {
-
-            /*if the ball is positive, and is on the left side then collision is detected*/
-            //this is to c
-            if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) { 
-                return true;
+            if (ballY + 25 > each.y && ballY < each.y + 40) {
+                /*if the ball is positive, and is on the left side then collision is detected*/
+                //this is to c
+                if ((xMovement > 0 && ballX < 375 && ballX + 25 >= 375)||(xMovement < 0 && ballX <= 400 && ballX + 25 > 400)) { 
+                    return true;
+                }
             }
         }
-    }
-
         return false;
     }
 
@@ -59,16 +51,8 @@ public class Obstacle {
             if ((yMovement > 0 && ballY < each.y && ballY + 25 >= each.y) || (yMovement < 0 && ballY <= each.y + 40 && ballY + 25 > each.y + 40)) {
                 return true;
             }
-
         }
     }
-
     return false;
-}
-
-
-    
-
-
-
+    }
 }

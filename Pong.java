@@ -3,8 +3,9 @@ import java.awt.Color;
 import java.awt.Font;  
 
 
-public class Pong { // testing github
+public class Pong { 
 
+    // Constructor
     public Pong () {
         objects.setObstacles();
     }
@@ -25,7 +26,6 @@ public class Pong { // testing github
     // Method that draws the game, adding different elements for different levels
     public void drawGame(Graphics g) {
         // Always draw the background
-        
         drawBackground(g);
         // Write instructions on start screen
         if (level == 0) {
